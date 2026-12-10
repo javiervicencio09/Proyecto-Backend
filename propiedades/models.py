@@ -1,3 +1,4 @@
+from decimal import Decimal
 from django.db import models
 from django.contrib.auth.models import User
 from zonas.models import Zona
@@ -9,6 +10,14 @@ class Propiedad(models.Model):
     habitaciones = models.IntegerField()
     banos = models.IntegerField()
     descripcion = models.TextField()
+    comision_agencia = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        default=Decimal('2.00'),
+        blank=True,
+        verbose_name="Comisión Interna Agencia (%)",
+        help_text="Dato financiero sensible visible únicamente para el perfil Administrador."
+    )
     
     zona = models.ForeignKey(Zona, on_delete=models.SET_NULL, null=True, blank=True, related_name='propiedades')
 
