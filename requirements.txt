@@ -3,3 +3,6 @@ Django
 python-dotenv
 tzdata
 mysqlclient
+djangorestframework
+djangorestframework-simplejwt
+drf-spectacular
