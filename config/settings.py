@@ -225,11 +225,43 @@ SPECTACULAR_SETTINGS = {
     'DESCRIPTION': (
         'API RESTful corporativa para la integración de mantenedores (Zonas y Propiedades) '
         'y transacciones operacionales (Reservas de Visitas), protegida mediante JWT, '
-        'control de acceso basado en roles (RBAC) y protección de datos sensibles.'
+        'control de acceso basado en roles (RBAC) y protección de datos sensibles.\n\n'
+        '**Cómo autenticarse en Swagger UI:**\n'
+        '1. Ejecuta `POST /api/token/` con tus credenciales (ej. `admin_demo` / `admin123` o `operativo_demo` / `oper123`).\n'
+        '2. Copia el valor del campo `access` de la respuesta JSON.\n'
+        '3. Haz clic en el botón **Authorize** (arriba a la derecha), pega el token en `Value` y presiona **Authorize**.'
     ),
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     'SERVE_PERMISSIONS': ['rest_framework.permissions.AllowAny'],
     'COMPONENT_SPLIT_REQUEST': True,
+    'SWAGGER_UI_SETTINGS': {
+        'persistAuthorization': True,
+        'displayRequestDuration': True,
+        'docExpansion': 'list',
+        'filter': True,
+    },
+    'TAGS': [
+        {
+            'name': 'Autenticación JWT',
+            'description': 'Obtención, renovación y validación de JSON Web Tokens (SimpleJWT).',
+        },
+        {
+            'name': 'Mantenedor 1 - Zonas',
+            'description': 'Operaciones CRUD RESTful para sectores y comunas inmobiliarias.',
+        },
+        {
+            'name': 'Mantenedor 2 - Propiedades',
+            'description': 'Operaciones CRUD RESTful del catálogo de propiedades con protección de datos financieros.',
+        },
+        {
+            'name': 'Transacción - Reservas de Visitas',
+            'description': 'Gestión transaccional de visitas comerciales con ocultamiento de datos personales sensibles según perfil.',
+        },
+        {
+            'name': 'Administración - Usuarios y Perfil',
+            'description': 'Consulta del perfil autenticado actual y administración de usuarios (exclusivo Administrador).',
+        },
+    ],
 }
 
