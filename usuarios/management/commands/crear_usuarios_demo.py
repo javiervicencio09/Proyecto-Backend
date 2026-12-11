@@ -15,6 +15,7 @@ class Command(BaseCommand):
             user, created = User.objects.get_or_create(username=username, defaults={'email': email})
             user.set_password(password)
             user.email = email
+            user.is_active = True
             if is_super:
                 user.is_superuser = True
                 user.is_staff = True

@@ -8,8 +8,9 @@ entorno/
 .venv/
 venv/
 
-# Local database and environment variables
+# Local database, logs and environment variables
 *.sqlite3
+*.log
 .env
 .env.*
 !.env.example
@@ -20,4 +21,3 @@ media/
 .vscode/
 .idea/
 .pytest_cache/
-Proyecto-Backend/
